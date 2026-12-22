@@ -1,7 +1,7 @@
 gsap.registerPlugin(ScrollTrigger);
 
-// 1. Locomotive Scroll + GSAP ScrollTrigger setup
-function initSmoothScroll() {
+
+function SmoothScroll() {
   const scrollContainer = document.querySelector("#main");
   const locoScroll = new LocomotiveScroll({
     el: scrollContainer,
@@ -33,8 +33,8 @@ function initSmoothScroll() {
   ScrollTrigger.addEventListener("refresh", () => locoScroll.update());
   ScrollTrigger.refresh();
 }
+SmoothScroll();
 
-// 2. Infinite vertical testimonial slider
 function textanimation() {
   const leftElems = document.querySelectorAll("#left-part .elem");
   const rightElems = document.querySelectorAll("#right-part .elem");
@@ -70,12 +70,12 @@ function textanimation() {
     );
   });
 }
+textanimation();
 
-// 3. GSAP entrance & scroll reveal animations
-function initScrollAnimations() {
+function ScrollAnimations() {
   const scroller = "#main";
 
-  // Hero entrance
+
   gsap.from("#left-content > *", {
     y: 35,
     opacity: 0,
@@ -84,7 +84,7 @@ function initScrollAnimations() {
     ease: "power3.out",
   });
 
-  // BlackCell + side cards reveal
+
   gsap.from("#left-con, #right-con", {
     y: 50,
     opacity: 0,
@@ -98,7 +98,7 @@ function initScrollAnimations() {
     },
   });
 
-  // News items stagger
+
   gsap.from(".news-item", {
     x: 30,
     opacity: 0,
@@ -112,7 +112,7 @@ function initScrollAnimations() {
     },
   });
 
-  // Get The Game cards stagger
+
   gsap.from(".game-card", {
     y: 45,
     opacity: 0,
@@ -126,7 +126,47 @@ function initScrollAnimations() {
     },
   });
 }
+ScrollAnimations();
 
-initSmoothScroll();
-textanimation();
-initScrollAnimations();
+// 4. Mobile hamburger menu toggle
+function initMobileMenu() {
+  const menuBtn = document.querySelector("#nav-left .fa-bars");
+  const mobileMenu = document.querySelector("#mobile-menu");
+  if (!menuBtn || !mobileMenu) return;
+
+  menuBtn.addEventListener("click", () => {
+    mobileMenu.classList.toggle("open");
+    menuBtn.classList.toggle("fa-bars");
+    menuBtn.classList.toggle("fa-xmark");
+  });
+
+  mobileMenu.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      mobileMenu.classList.remove("open");
+      menuBtn.classList.add("fa-bars");
+      menuBtn.classList.remove("fa-xmark");
+    });
+  });
+}
+
+function MobileMenu() {
+  const menuBtn = document.querySelector("#nav-left .fa-bars");
+  const mobileMenu = document.querySelector("#mobile-menu");
+  if (!menuBtn || !mobileMenu) return;
+  initMobileMenu();
+
+  menuBtn.addEventListener("click", () => {
+    mobileMenu.classList.toggle("open");
+    menuBtn.classList.toggle("fa-bars");
+    menuBtn.classList.toggle("fa-xmark");
+  });
+
+  mobileMenu.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      mobileMenu.classList.remove("open");
+      menuBtn.classList.add("fa-bars");
+      menuBtn.classList.remove("fa-xmark");
+    });
+  });
+}
+MobileMenu();
