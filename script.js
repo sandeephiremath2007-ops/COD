@@ -128,32 +128,11 @@ function ScrollAnimations() {
 }
 ScrollAnimations();
 
-// 4. Mobile hamburger menu toggle
-function initMobileMenu() {
-  const menuBtn = document.querySelector("#nav-left .fa-bars");
-  const mobileMenu = document.querySelector("#mobile-menu");
-  if (!menuBtn || !mobileMenu) return;
-
-  menuBtn.addEventListener("click", () => {
-    mobileMenu.classList.toggle("open");
-    menuBtn.classList.toggle("fa-bars");
-    menuBtn.classList.toggle("fa-xmark");
-  });
-
-  mobileMenu.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      mobileMenu.classList.remove("open");
-      menuBtn.classList.add("fa-bars");
-      menuBtn.classList.remove("fa-xmark");
-    });
-  });
-}
 
 function MobileMenu() {
   const menuBtn = document.querySelector("#nav-left .fa-bars");
   const mobileMenu = document.querySelector("#mobile-menu");
   if (!menuBtn || !mobileMenu) return;
-  initMobileMenu();
 
   menuBtn.addEventListener("click", () => {
     mobileMenu.classList.toggle("open");
