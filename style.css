@@ -99,6 +99,27 @@ nav {
   content: "-";
 }
 
+#game-hover{
+  width: 42vh;
+  height: 20vh;
+  background-color: #3f3c3c80;
+  backdrop-filter: blur(20px);
+  position: absolute;
+  left: 30vh;
+  top: 55px;
+  border-top: 1px solid silver;
+  padding: 1vw;
+  color: white;
+  font-size: 10px;
+  display: none;
+}
+#game-hover h2{
+  margin-top: 10px;
+  text-transform: uppercase;
+}
+#nav-left a:hover #game-hover{
+  display: block;
+}
 #nav-right {
   display: flex;
   align-items: center;
@@ -282,7 +303,7 @@ nav {
   #nav-right p {
     display: none;
   }
-
+  
   #button {
     padding: 9px 14px;
     font-size: 11px;
